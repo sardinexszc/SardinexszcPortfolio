@@ -44,8 +44,12 @@ export function ClipReveal({ children, className, delay = 0 }: { children: React
 }
 
 // Moves its image a little against the scroll. The image is scaled up so its edges never show.
+// The reduced-motion setting is only known in the browser, so the first (hydrating) render matches the
+// server's and the setting applies right after; reading it immediately made server and browser disagree.
+const noopSubscribe = () => () => {};
 export function Parallax({ children }: { children: ReactNode }) {
-  const reduce = useReducedMotion();
+  const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
+  const reduce = useReducedMotion() && hydrated;
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.4 }), [0, 1], ["-6%", "6%"]);
