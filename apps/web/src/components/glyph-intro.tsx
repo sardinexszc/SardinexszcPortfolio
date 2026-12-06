@@ -72,7 +72,12 @@ export function GlyphIntro() {
 
   // The intro already shows the name, so the bar's name waits until the intro hands over to the hero.
   // Read from the raw scroll (not the spring) so it never lags behind the page.
-  const markIntro = (v: number) => section.current?.closest(".pf")?.classList.toggle("pf-intro-active", !reduce && v < 0.99);
+  // pf-intro-done marks the hand-over itself, which the studio header waits for before it appears.
+  const markIntro = (v: number) => {
+    const root = section.current?.closest(".pf");
+    root?.classList.toggle("pf-intro-active", !reduce && v < 0.99);
+    root?.classList.toggle("pf-intro-done", reduce || v >= 0.99);
+  };
   useMotionValueEvent(scrollYProgress, "change", markIntro);
   useEffect(() => {
     markIntro(scrollYProgress.get());

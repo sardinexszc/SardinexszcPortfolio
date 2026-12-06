@@ -114,7 +114,6 @@
 .s-header.is-scrolled { background: linear-gradient(145deg, rgb(255 255 255 / .9), rgb(255 255 255 / .78)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .9), 0 1px 2px rgb(17 18 23 / .06), 0 18px 40px -16px rgb(17 18 23 / .32); }
 .s-brand { display: inline-flex; align-items: center; gap: .65rem; min-height: 48px; padding-right: .5rem; color: var(--ink); font-weight: 700; letter-spacing: -.02em; }
 .s-monogram { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: #fff; font-size: .9rem; font-weight: 700; letter-spacing: -.04em; }
-.s-brand-name { font-size: 1.02rem; white-space: nowrap; }
 .s-nav { margin-inline: auto; display: none; }
 .s-nav ul { display: flex; gap: 2px; }
 .s-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .8rem; border-radius: 999px; color: var(--body); font-size: .875rem; font-weight: 600; transition: background-color .2s ease, color .2s ease; }
@@ -170,8 +169,9 @@
 .s-bento { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 24rem; }
 .s-project { position: relative; overflow: hidden; border-radius: var(--r-card); background: var(--ink); isolation: isolate; box-shadow: 0 1px 2px rgb(17 18 23 / .05), 0 18px 40px -22px rgb(17 18 23 / .35); }
 .s-project-media { position: absolute; inset: 0; z-index: -1; }
-.s-project-media img { object-fit: cover; object-position: top; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
-.s-project:hover .s-project-media img, .s-project:focus-within .s-project-media img { transform: scale(1.04); }
+.s-project-media img { object-fit: contain; object-position: top center; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.s-project-media img.s-project-ambient { object-fit: cover; filter: blur(28px) saturate(140%); transform: scale(1.25); opacity: .55; transition: none; }
+.s-project:hover .s-project-media img:not(.s-project-ambient), .s-project:focus-within .s-project-media img:not(.s-project-ambient) { transform: scale(1.03); }
 .s-project-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(17 18 23 / .55), rgb(17 18 23 / 0) 55%); }
 .s-project-blank { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 6rem; background: radial-gradient(26rem 20rem at 20% 10%, rgb(122 140 162 / .45), transparent 70%), radial-gradient(20rem 16rem at 90% 30%, rgb(239 34 60 / .12), transparent 70%), var(--ink); }
 .s-project-blank .icon-tile { width: 64px; height: 64px; border-radius: 1.25rem; background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .14); }
@@ -329,7 +329,7 @@
 .s-footer-name { color: #fff; font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; }
 /* The oversized name is SVG text fitted to the panel width (see the page), so it never clips. */
 .s-footer-word { display: block; width: 100%; height: auto; margin: clamp(2.5rem, 6vw, 4rem) 0 0; overflow: visible; user-select: none; }
-.s-footer-word text { font-family: var(--sans); font-size: 204px; font-weight: 700; letter-spacing: -.06em; }
+.s-footer-word text { font-family: var(--sans); font-size: 180px; font-weight: 700; letter-spacing: -.02em; }
 .s-footer-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / .12); color: rgb(255 255 255 / .6); font-size: .85rem; }
 @media (min-width: 768px) { .s-footer-cols { grid-template-columns: 1.4fr 1fr 1fr; } }
 
@@ -392,10 +392,14 @@
   [data-glow]::after { display: none; }
   .s-hero .blob, .s-hero-grid { translate: none; }
 }
-/* While the intro shows the name, the header's own name steps aside; while the screen is black, the
-   header turns dark with it. */
-.s-brand-name { transition: opacity .4s ease, visibility .4s; }
-.pf-intro-active .s-brand-name { opacity: 0; visibility: hidden; }
+/* The header waits for the intro: it stays out of sight while the name fills the screen, then zooms in
+   (from 60% with a slight overshoot) once the intro hands over to the hero. Scrolling back up into the intro
+   sends it away again. Keyboard focus brings it back at once, so the menu is always reachable. Visitors who
+   prefer reduced motion skip the intro and always see the header. */
+.s-header { scale: 1; opacity: 1; transition: background .3s ease, box-shadow .3s ease, scale .7s cubic-bezier(.34, 1.45, .64, 1), opacity .45s ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .studio:not(.pf-intro-done) .s-header:not(:focus-within) { scale: .6; opacity: 0; pointer-events: none; transition: background .3s ease, box-shadow .3s ease, scale .35s ease-in, opacity .25s ease-in; }
+}
 .pf-intro-dark .s-header, .pf-intro-dark .s-header.is-scrolled { background: rgb(17 18 23 / .78); border-color: rgb(255 255 255 / .12); box-shadow: none; }
 .pf-intro-dark .s-nav a { color: rgb(255 255 255 / .75); }
 .pf-intro-dark .s-monogram { background: #fff; color: var(--ink); }

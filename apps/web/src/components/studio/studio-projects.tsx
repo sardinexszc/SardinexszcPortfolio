@@ -38,6 +38,14 @@ function lastSpan(count: number) {
   return count > 3 && rest === 1 ? "s-span-3" : count > 3 && rest === 2 ? "s-span-2" : "";
 }
 
+// Rendered width of a card's screenshot. The screenshot is contained in the card, so it is never wider than
+// the card, nor wider than about twice the card's height (screenshots are roughly 2:1).
+function sizes(index: number, count: number) {
+  if (index === 0) return "(max-width: 639px) 92vw, (max-width: 1179px) 94vw, 860px";
+  if (index === count - 1 && count > 3) return "(max-width: 639px) 92vw, 820px";
+  return "(max-width: 639px) 92vw, (max-width: 1179px) 47vw, 420px";
+}
+
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 type ViewTransitionDocument = Document & { startViewTransition?: (update: () => void) => { finished: Promise<void> } };
 
@@ -51,7 +59,7 @@ function transition(update: () => void) {
 
 function Media({ project, title, sizes, Icon, style }: { project: Project; title: string; sizes: string; Icon: LucideIcon; style?: CSSProperties }) {
   return isAllowedImage(project.image_url)
-    ? <Image src={project.image_url} alt={`${title} screenshot`} fill quality={85} sizes={sizes} style={style} />
+    ? <Image src={project.image_url} alt={`${title} screenshot`} fill quality={90} sizes={sizes} style={style} />
     : <div className="s-project-blank" aria-hidden="true" style={style}><span className="icon-tile"><Icon size={22} /></span></div>;
 }
 
@@ -167,7 +175,11 @@ export function StudioProjects({ projects }: { projects: Project[] }) {
           return (
             <li key={project.id} ref={(el) => { if (el) cards.current.set(project.id, el); else cards.current.delete(project.id); }} className={className} id={`project-${projectSlug(project)}`} data-tilt data-glow>
               <div className="s-project-media">
-                <Media project={project} title={title} Icon={Icon} sizes={lead ? "(max-width: 1023px) 92vw, 840px" : "(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 420px"} />
+                {/* The screenshot is shown whole, at its own shape, so it is drawn at (or below) its real resolution.
+                    Cropping it to fill the card magnified it up to 2x and blurred it. A blurred copy fills the rest of
+                    the card; it uses the same file, so the browser downloads it once. */}
+                {isAllowedImage(project.image_url) ? <Image className="s-project-ambient" src={project.image_url} alt="" aria-hidden="true" fill quality={90} sizes={sizes(index, count)} /> : null}
+                <Media project={project} title={title} Icon={Icon} sizes={sizes(index, count)} />
               </div>
               {/* Pointer shortcut: a click anywhere on the card opens the case study. Keyboard and screen-reader
                   users get the same action from the "View case study" button below, so this one stays hidden. */}

@@ -67,7 +67,7 @@ export function StudioHeader({ items }: { items: NavItem[] }) {
       <header className={`s-header glass${scrolled ? " is-scrolled" : ""}`}>
         <a className="s-brand" href="#top">
           <span className="s-monogram" aria-hidden="true">IS</span>
-          <span className="s-brand-name">Ivan Salinas</span><span className="visually-hidden">, back to top</span>
+          <span className="visually-hidden">Ivan Salinas, back to top</span>
         </a>
         <nav className="s-nav" aria-label="Primary">
           <ul>

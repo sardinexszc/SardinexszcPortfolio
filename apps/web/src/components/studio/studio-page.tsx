@@ -57,7 +57,9 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
 
   return (
     <div className="studio pf">
-      {/* "pf" lets the glyph intro flag its states (pf-intro-active, pf-intro-dark) on the page root. */}
+      {/* "pf" lets the glyph intro flag its states (pf-intro-active, pf-intro-done, pf-intro-dark) on the page root.
+          Without JavaScript the intro never hands over, so the header is shown outright. */}
+      <noscript><style>{".studio .s-header { scale: 1 !important; opacity: 1 !important; pointer-events: auto !important; }"}</style></noscript>
       <StudioHeader items={nav} />
       <PointerFx />
       <main id="main-content">
@@ -81,11 +83,10 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
               <figure className="s-hero-card glass studio-float" data-glow>
                 <div className="s-hero-photo">
                   {isAllowedImage(s.heroImage)
-                    ? <ClipReveal className="s-reveal" delay={0.15}><Parallax><Image src={s.heroImage} alt="Ivan Salinas by the sea" fill preload quality={85} sizes="(max-width: 900px) 80vw, 380px" /></Parallax></ClipReveal>
+                    ? <ClipReveal className="s-reveal" delay={0.15}><Parallax><Image src={s.heroImage} alt="Ivan Salinas by the sea" fill preload quality={90} sizes="(max-width: 899px) 240vw, 1360px" /></Parallax></ClipReveal>
                     : <span className="s-monogram s-monogram-lg" aria-hidden="true">IS</span>}
                 </div>
                 <figcaption className="s-hero-caption">
-                  <span className="s-hero-name">{profile.shortName}</span>
                   <span className="s-hero-role">{s.roleLine}</span>
                   <span className="chip mono s-hero-tag"><MapPin size={14} aria-hidden="true" />{since ? `Est. ${since} · ` : ""}Philippines · Remote</span>
                 </figcaption>
@@ -124,7 +125,7 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
                 <div className="blob blob-red" style={{ width: "18rem", height: "18rem", left: "-3rem", bottom: "2rem" }} aria-hidden="true" />
                 {isAllowedImage(s.portraitImage) ? (
                   <figure className="s-about-frame glass" data-tilt data-glow>
-                    <div className="s-about-photo"><Parallax><Image src={s.portraitImage} alt="Ivan Salinas in formal attire" fill quality={85} sizes="(max-width: 899px) 90vw, 520px" /></Parallax></div>
+                    <div className="s-about-photo"><Parallax><Image src={s.portraitImage} alt="Ivan Salinas in formal attire" fill quality={90} sizes="(max-width: 899px) 100vw, 680px" /></Parallax></div>
                     <figcaption className="mono">{s.portraitSub}</figcaption>
                   </figure>
                 ) : null}
@@ -284,7 +285,6 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
         <div className="s-footer-cols">
           <div className="s-footer-about">
             <span className="s-monogram s-monogram-light" aria-hidden="true">IS</span>
-            <p className="s-footer-name">{profile.shortName}</p>
             <p>{s.roleLine}</p>
           </div>
           <nav aria-label="Footer">
@@ -304,16 +304,17 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
           </div>
         </div>
         {/* Drawn as SVG text fitted to an exact width (textLength), so the name always spans the panel and no
-            letter is clipped, whatever the font or screen size. The font size makes the name naturally about that
-            wide, so only the spacing adjusts and the letters keep their shapes. */}
-        <svg className="s-footer-word" viewBox="0 0 1000 178" aria-hidden="true" focusable="false">
+            letter is clipped, whatever the font or screen size. The font size makes the name naturally a little
+            narrower than that (about 960 of 980 units), so the spacing only ever opens up: squeezing it made the
+            I and v, and the a and s, run into each other. */}
+        <svg className="s-footer-word" viewBox="0 0 1000 166" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="s-footer-fade" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#fff" stopOpacity=".28" />
               <stop offset="1" stopColor="#fff" stopOpacity=".02" />
             </linearGradient>
           </defs>
-          <text x="500" y="160" textAnchor="middle" textLength="980" lengthAdjust="spacing" fill="url(#s-footer-fade)">Ivan Salinas</text>
+          <text x="500" y="150" textAnchor="middle" textLength="980" lengthAdjust="spacing" fill="url(#s-footer-fade)">Ivan Salinas</text>
         </svg>
         <div className="s-footer-bar">
           <span>© {new Date().getFullYear()} {profile.name}</span>
