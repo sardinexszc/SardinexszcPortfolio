@@ -184,7 +184,7 @@ export function StudioProjects({ projects }: { projects: Project[] }) {
                     event={{ type: "outbound_click", projectId: project.id, linkKind: project.live_url ? "live_project" : "github_repository" }}>
                     <ArrowUpRight size={19} aria-hidden="true" />
                   </TrackedLink>
-                ) : <span className="s-project-nolink mono">No public link</span>}
+                ) : null /* "No public link" is stated in the case study; on the card it crowded the caption. */}
               </div>
             </li>
           );

@@ -268,12 +268,12 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
                 </li>
               </ul>
             </div>
-            <aside className="s-card glass s-contact-card" aria-labelledby="contact-card-title" data-glow>
+            <div className="s-card glass s-contact-card" role="group" aria-labelledby="contact-card-title" data-glow>
               <h3 id="contact-card-title" className="s-contact-card-title">Let’s <span className="s-accent">talk.</span></h3>
               <p className="mono s-contact-email">{profile.email}</p>
               <a className="btn btn-primary btn-block" href={`mailto:${profile.email}`}>Email me<span className="btn-arrow" aria-hidden="true"><ArrowUpRight size={18} /></span></a>
               <a className="btn btn-secondary btn-block s-btn-center" href={profile.resumeUrl} download={profile.resumeFilename}><Download size={17} aria-hidden="true" />Download my résumé</a>
-            </aside>
+            </div>
           </div>
         </section>
       </main>
@@ -303,7 +303,18 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
             </ul>
           </div>
         </div>
-        <p className="s-footer-word" aria-hidden="true">Ivan Salinas</p>
+        {/* Drawn as SVG text fitted to an exact width (textLength), so the name always spans the panel and no
+            letter is clipped, whatever the font or screen size. The font size makes the name naturally about that
+            wide, so only the spacing adjusts and the letters keep their shapes. */}
+        <svg className="s-footer-word" viewBox="0 0 1000 178" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="s-footer-fade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#fff" stopOpacity=".28" />
+              <stop offset="1" stopColor="#fff" stopOpacity=".02" />
+            </linearGradient>
+          </defs>
+          <text x="500" y="160" textAnchor="middle" textLength="980" lengthAdjust="spacing" fill="url(#s-footer-fade)">Ivan Salinas</text>
+        </svg>
         <div className="s-footer-bar">
           <span>© {new Date().getFullYear()} {profile.name}</span>
           <span>{profile.location}</span>
