@@ -29,7 +29,7 @@ function ProjectCard({ project, index, count }: { project: Project; index: numbe
   const lead = index === 0;
   const className = ["s-project", lead ? "s-project-lead" : "", index === count - 1 ? lastSpan(count) : "", (count - 1) % 2 === 1 && index === count - 1 ? "s-span-2-md" : ""].filter(Boolean).join(" ");
   return (
-    <li className={className} id={`project-${projectSlug(project)}`}>
+    <li className={className} id={`project-${projectSlug(project)}`} data-tilt data-glow>
       <div className="s-project-media">
         {isAllowedImage(project.image_url)
           ? <Image src={project.image_url} alt="" fill quality={85} sizes={lead ? "(max-width: 639px) 92vw, (max-width: 1023px) 92vw, 840px" : "(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 420px"} />

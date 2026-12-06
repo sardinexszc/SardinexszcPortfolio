@@ -9,6 +9,9 @@ import { TechIcon } from "../tech-icon";
 import { TestimonialForm } from "../testimonial-form";
 import { TrackedLink } from "../tracked-elements";
 import Link from "next/link";
+import { GlyphIntro } from "../glyph-intro";
+import { ClipReveal, MagneticPill, Parallax } from "../home-parts";
+import { CountUp, PointerFx } from "./studio-motion";
 import "./studio.css";
 
 const nav: NavItem[] = [
@@ -53,9 +56,12 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
   ];
 
   return (
-    <div className="studio">
+    <div className="studio pf">
+      {/* "pf" lets the glyph intro flag its states (pf-intro-active, pf-intro-dark) on the page root. */}
       <StudioHeader items={nav} />
+      <PointerFx />
       <main id="main-content">
+        <GlyphIntro />
         <section id="top" className="s-hero studio-backdrop" aria-labelledby="hero-title">
           <div className="s-hero-grid studio-grid" aria-hidden="true" />
           <div className="s-wrap s-hero-inner">
@@ -64,7 +70,7 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
               <h1 id="hero-title" className="s-hero-title"><span className="visually-hidden">Ivan Salinas, {s.roleLine}. </span><Accent text={statement} /></h1>
               <p className="s-lead">{s.aboutCardTitle}</p>
               <div className="s-actions">
-                <a className="btn btn-primary" href={profile.resumeUrl} download={profile.resumeFilename}>Download my résumé<span className="btn-arrow" aria-hidden="true"><ArrowDown size={18} /></span></a>
+                <MagneticPill className="btn btn-primary" href={profile.resumeUrl} download={profile.resumeFilename}>Download my résumé<span className="btn-arrow" aria-hidden="true"><ArrowDown size={18} /></span></MagneticPill>
                 <a className="btn btn-secondary" href="#work">View selected work</a>
               </div>
             </div>
@@ -72,10 +78,10 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
             <div className="s-hero-visual">
               <div className="blob blob-field" style={{ width: "34rem", height: "34rem", right: "-6rem", top: "-4rem" }} aria-hidden="true" />
               <div className="blob blob-slate" style={{ width: "22rem", height: "22rem", left: "-4rem", bottom: "0" }} aria-hidden="true" />
-              <figure className="s-hero-card glass studio-float">
+              <figure className="s-hero-card glass studio-float" data-glow>
                 <div className="s-hero-photo">
                   {isAllowedImage(s.heroImage)
-                    ? <Image src={s.heroImage} alt="Ivan Salinas by the sea" fill preload quality={85} sizes="(max-width: 900px) 80vw, 380px" />
+                    ? <ClipReveal className="s-reveal" delay={0.15}><Parallax><Image src={s.heroImage} alt="Ivan Salinas by the sea" fill preload quality={85} sizes="(max-width: 900px) 80vw, 380px" /></Parallax></ClipReveal>
                     : <span className="s-monogram s-monogram-lg" aria-hidden="true">IS</span>}
                 </div>
                 <figcaption className="s-hero-caption">
@@ -117,8 +123,8 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
                 <div className="blob blob-field" style={{ width: "30rem", height: "30rem", right: "-8rem", top: "-3rem" }} aria-hidden="true" />
                 <div className="blob blob-red" style={{ width: "18rem", height: "18rem", left: "-3rem", bottom: "2rem" }} aria-hidden="true" />
                 {isAllowedImage(s.portraitImage) ? (
-                  <figure className="s-about-frame glass">
-                    <div className="s-about-photo"><Image src={s.portraitImage} alt="Ivan Salinas in formal attire" fill quality={85} sizes="(max-width: 899px) 90vw, 520px" /></div>
+                  <figure className="s-about-frame glass" data-tilt data-glow>
+                    <div className="s-about-photo"><Parallax><Image src={s.portraitImage} alt="Ivan Salinas in formal attire" fill quality={85} sizes="(max-width: 899px) 90vw, 520px" /></Parallax></div>
                     <figcaption className="mono">{s.portraitSub}</figcaption>
                   </figure>
                 ) : null}
@@ -128,7 +134,7 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
               {stats.map((stat, i) => (
                 <div key={stat.label} className="s-stats-cell">
                   <dt><span>{stat.label}</span><span className="mono">{String(i + 1).padStart(2, "0")}</span></dt>
-                  <dd>{stat.figure}</dd>
+                  <dd><CountUp value={stat.figure} /></dd>
                 </div>
               ))}
             </dl>
@@ -144,7 +150,7 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
             <div className="blob blob-field" style={{ width: "40rem", height: "30rem", left: "10%", top: "10rem" }} aria-hidden="true" />
             <div className="blob blob-red" style={{ width: "22rem", height: "22rem", right: "5%", top: "6rem" }} aria-hidden="true" />
             <div className="s-skills">
-              <div className="s-card s-card-list glass s-col-7">
+              <div className="s-card s-card-list glass s-col-7" data-tilt data-glow>
                 <ol className="s-numbered">
                   {s.services.map(({ icon, title, text }, i) => {
                     const Icon = serviceIcons[icon] ?? Code2;
@@ -161,7 +167,7 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
                 </ol>
               </div>
               {s.heroStack.length ? (
-                <div className="s-card glass s-col-5">
+                <div className="s-card glass s-col-5" data-tilt data-glow>
                   <span className="icon-tile"><Layers size={22} aria-hidden="true" /></span>
                   <h3 className="s-card-title">Everyday stack</h3>
                   <ul className="s-chips" aria-label="Everyday stack">
@@ -170,7 +176,7 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
                 </div>
               ) : null}
               {s.institutions.length ? (
-                <div className="s-card s-card-dark on-dark s-col-12">
+                <div className="s-card s-card-dark on-dark s-col-12" data-glow>
                   <div className="blob" style={{ width: "26rem", height: "26rem", right: "-6rem", top: "-10rem", background: "rgb(122 140 162 / .4)" }} aria-hidden="true" />
                   <div className="blob" style={{ width: "16rem", height: "16rem", left: "30%", bottom: "-10rem", background: "rgb(239 34 60 / .16)" }} aria-hidden="true" />
                   <span className="icon-tile s-tile-on-dark"><Building2 size={22} aria-hidden="true" /></span>
@@ -262,7 +268,7 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
                 </li>
               </ul>
             </div>
-            <aside className="s-card glass s-contact-card" aria-labelledby="contact-card-title">
+            <aside className="s-card glass s-contact-card" aria-labelledby="contact-card-title" data-glow>
               <h3 id="contact-card-title" className="s-contact-card-title">Let’s <span className="s-accent">talk.</span></h3>
               <p className="mono s-contact-email">{profile.email}</p>
               <a className="btn btn-primary btn-block" href={`mailto:${profile.email}`}>Email me<span className="btn-arrow" aria-hidden="true"><ArrowUpRight size={18} /></span></a>

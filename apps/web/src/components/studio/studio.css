@@ -341,3 +341,70 @@
 @media (min-width: 768px) { .s-footer-cols { grid-template-columns: 1.4fr 1fr 1fr; } }
 /* An open result takes over the whole card and reads from its title down. */
 .s-project-caption:has(.s-result[open]) { top: .75rem; max-height: none; align-items: flex-start; background: rgb(255 255 255 / .9); }
+
+/* ── Signature motion (Ivan's original interactions, adapted) ───────────────────────────────────────── */
+
+/* Glyph intro: the name fills the first screen; scrolling dives into the last "s" and an "I" backs out of
+   the black into the IS mark. It runs under the floating header, and reduced-motion visitors skip it. */
+.studio .pf-intro { position: relative; height: 320vh; margin-top: calc(-1 * (var(--header-h) + var(--header-top) * 2)); }
+.studio .pf-intro-stage { position: sticky; top: 0; display: grid; place-items: center; height: 100vh; height: 100svh; overflow: hidden; }
+.studio .pf-intro-stage > * { grid-area: 1 / 1; }
+.studio .pf-intro-glyphs { position: relative; font-size: min(15vw, 30vh); font-weight: 700; letter-spacing: -.06em; line-height: 1; white-space: nowrap; color: var(--ink); }
+.studio .pf-intro-baseline { display: inline-block; width: 0; height: 0; }
+.studio .pf-intro-mark-s { display: inline-block; color: var(--accent); }
+.studio .pf-intro-black { position: absolute; inset: 0; background: var(--ink); }
+.studio .pf-intro-cue { align-self: end; margin-bottom: 32px; color: var(--body); font-family: var(--mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+.studio .pf-intro + .s-hero { margin-top: 0; padding-top: clamp(4rem, 9vw, 7rem); }
+@media (prefers-reduced-motion: reduce) {
+  .studio .pf-intro { display: none; }
+  .studio .pf-intro + .s-hero { margin-top: calc(-1 * (var(--header-h) + var(--header-top) * 2)); padding-top: calc(var(--header-h) + var(--header-top) * 2 + clamp(2.5rem, 6vw, 5rem)); }
+}
+
+/* Photo reveal and parallax */
+.s-reveal { position: absolute; inset: 0; }
+.studio .pf-parallax { position: absolute; inset: 0; overflow: hidden; }
+.studio .pf-parallax-inner { position: absolute; inset: 0; will-change: transform; }
+
+/* Magnetic primary button: the pill leans toward the pointer, and a white blob in difference blend
+   follows it and grows into the pill on hover, inverting its colours. */
+.studio .pf-magnet { position: relative; display: inline-block; padding: 28px; margin: -28px; cursor: none; }
+.studio .pf-magnet .btn { cursor: none; }
+.studio .pf-magnet-blob { position: absolute; translate: -50% -50%; border-radius: 999px; background: #fff; mix-blend-mode: difference; pointer-events: none; z-index: 2; }
+.studio .pf-magnet-spark { position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--accent); pointer-events: none; z-index: 3; }
+@media (max-width: 479px) { .studio .s-actions .pf-magnet { display: block; } }
+
+/* Tilt: cards lean toward the pointer (variables set by PointerFx). */
+[data-tilt] { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+[data-tilt][data-tilting] { transition-duration: .12s; }
+
+/* Light on glass: a soft highlight follows the pointer across the panel. */
+[data-glow]::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s ease;
+  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .38), transparent 60%); mix-blend-mode: soft-light; }
+.on-dark[data-glow]::after, .s-project[data-glow]::after { background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .16), transparent 60%); mix-blend-mode: normal; }
+[data-glow]:hover::after { opacity: 1; }
+.s-hero-card, .s-about-frame { position: relative; }
+
+/* Hero colour fields drift with the pointer (--px/--py from PointerFx), each at its own depth. */
+.s-hero .blob { translate: calc(var(--px, 0) * 28px) calc(var(--py, 0) * 22px); transition: translate 1.4s cubic-bezier(.22, 1, .36, 1); }
+.s-hero .blob:nth-of-type(2) { translate: calc(var(--px, 0) * -40px) calc(var(--py, 0) * -30px); }
+.s-hero-grid { translate: calc(var(--px, 0) * -8px) calc(var(--py, 0) * -6px); transition: translate 1.4s cubic-bezier(.22, 1, .36, 1); }
+
+/* Curtain footer: the page lifts off the footer, which waits underneath. Only where the footer fits the
+   screen; phones and short screens get a normal footer. */
+@media (min-width: 768px) and (min-height: 720px) {
+  .studio > main { position: relative; z-index: 1; background: var(--canvas); border-radius: 0 0 var(--r-panel) var(--r-panel); box-shadow: 0 30px 60px -20px rgb(17 18 23 / .28); }
+  .studio .s-footer { position: sticky; bottom: clamp(12px, 1.5vw, 20px); z-index: 0; margin-top: clamp(12px, 1.5vw, 20px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-tilt] { transform: none; }
+  [data-glow]::after { display: none; }
+  .s-hero .blob, .s-hero-grid { translate: none; }
+}
+/* While the intro shows the name, the header's own name steps aside; while the screen is black, the
+   header turns dark with it. */
+.s-brand-name { transition: opacity .4s ease, visibility .4s; }
+.pf-intro-active .s-brand-name { opacity: 0; visibility: hidden; }
+.pf-intro-dark .s-header, .pf-intro-dark .s-header.is-scrolled { background: rgb(17 18 23 / .78); border-color: rgb(255 255 255 / .12); box-shadow: none; }
+.pf-intro-dark .s-nav a { color: rgb(255 255 255 / .75); }
+.pf-intro-dark .s-monogram { background: #fff; color: var(--ink); }
