@@ -332,7 +332,10 @@
 .s-footer-about { display: grid; align-content: start; gap: .5rem; justify-items: start; color: rgb(255 255 255 / .7); }
 .s-monogram-light { background: #fff; color: var(--moss-950); margin-bottom: .5rem; }
 .s-footer-name { color: #fff; font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; }
-.s-footer-word { margin: clamp(2.5rem, 6vw, 4rem) 0 0; font-size: clamp(3.5rem, 15.5vw, 15rem); font-weight: 700; letter-spacing: -.06em; line-height: .85; white-space: nowrap; background: linear-gradient(to bottom, rgb(255 255 255 / .25), rgb(255 255 255 / 0)); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; }
+/* The name is sized from the footer's own width (container units), so it spans the panel edge to edge at
+   every screen size. "Ivan Salinas" in Manrope 700 at -.06em is ~5.03em wide, so 19.6cqi fills 100%. */
+.studio .s-footer { container-type: inline-size; }
+.s-footer-word { margin: clamp(2.5rem, 6vw, 4rem) 0 0; font-size: 19.6cqi; font-weight: 700; letter-spacing: -.06em; line-height: .9; white-space: nowrap; text-align: center; background: linear-gradient(to bottom, rgb(255 255 255 / .25), rgb(255 255 255 / 0)); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; }
 .s-footer-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / .12); color: rgb(255 255 255 / .6); font-size: .85rem; }
 @media (min-width: 768px) { .s-footer-cols { grid-template-columns: 1.4fr 1fr 1fr; } }
 /* An open result takes over the whole card and reads from its title down. */
