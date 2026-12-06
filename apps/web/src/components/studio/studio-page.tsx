@@ -5,7 +5,6 @@ import { profile } from "@/lib/profile";
 import { isAllowedImage } from "@/lib/work-projects";
 import { StudioHeader, type NavItem } from "./studio-header";
 import { StudioProjects } from "./studio-projects";
-import { studioMono, studioSans } from "./studio-fonts";
 import { TechIcon } from "../tech-icon";
 import { TestimonialForm } from "../testimonial-form";
 import { TrackedLink } from "../tracked-elements";
@@ -54,7 +53,7 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
   ];
 
   return (
-    <div className={`studio ${studioSans.variable} ${studioMono.variable}`}>
+    <div className="studio">
       <StudioHeader items={nav} />
       <main id="main-content">
         <section id="top" className="s-hero studio-backdrop" aria-labelledby="hero-title">
@@ -71,8 +70,8 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
             </div>
 
             <div className="s-hero-visual">
-              <div className="blob blob-sage" style={{ width: "34rem", height: "34rem", right: "-6rem", top: "-4rem" }} aria-hidden="true" />
-              <div className="blob blob-moss" style={{ width: "22rem", height: "22rem", left: "-4rem", bottom: "0" }} aria-hidden="true" />
+              <div className="blob blob-field" style={{ width: "34rem", height: "34rem", right: "-6rem", top: "-4rem" }} aria-hidden="true" />
+              <div className="blob blob-slate" style={{ width: "22rem", height: "22rem", left: "-4rem", bottom: "0" }} aria-hidden="true" />
               <figure className="s-hero-card glass studio-float">
                 <div className="s-hero-photo">
                   {isAllowedImage(s.heroImage)
@@ -94,7 +93,7 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
         </section>
 
         <section id="work" className="s-section" aria-labelledby="work-title">
-          <div className="blob blob-sage" style={{ width: "36rem", height: "36rem", left: "-12rem", top: "18rem" }} aria-hidden="true" />
+          <div className="blob blob-field" style={{ width: "36rem", height: "36rem", left: "-12rem", top: "18rem" }} aria-hidden="true" />
           <div className="s-wrap">
             <header className="s-section-head">
               <p className="eyebrow">Selected work · {String(projects.length).padStart(2, "0")}</p>
@@ -115,8 +114,8 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
                 <p className="s-about-note">{s.statusSub}</p>
               </div>
               <div className="s-about-media">
-                <div className="blob blob-sage" style={{ width: "30rem", height: "30rem", right: "-8rem", top: "-3rem" }} aria-hidden="true" />
-                <div className="blob blob-gold" style={{ width: "18rem", height: "18rem", left: "-3rem", bottom: "2rem" }} aria-hidden="true" />
+                <div className="blob blob-field" style={{ width: "30rem", height: "30rem", right: "-8rem", top: "-3rem" }} aria-hidden="true" />
+                <div className="blob blob-red" style={{ width: "18rem", height: "18rem", left: "-3rem", bottom: "2rem" }} aria-hidden="true" />
                 {isAllowedImage(s.portraitImage) ? (
                   <figure className="s-about-frame glass">
                     <div className="s-about-photo"><Image src={s.portraitImage} alt="Ivan Salinas in formal attire" fill quality={85} sizes="(max-width: 899px) 90vw, 520px" /></div>
@@ -142,8 +141,8 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
               <p className="eyebrow">Disciplines · {String(s.services.length).padStart(2, "0")}</p>
               <h2 id="disciplines-title" className="s-title"><Accent text={`${s.capabilitiesStatement} ${s.capabilitiesStatementMuted}`} /></h2>
             </header>
-            <div className="blob blob-sage" style={{ width: "40rem", height: "30rem", left: "10%", top: "10rem" }} aria-hidden="true" />
-            <div className="blob blob-gold" style={{ width: "22rem", height: "22rem", right: "5%", top: "6rem" }} aria-hidden="true" />
+            <div className="blob blob-field" style={{ width: "40rem", height: "30rem", left: "10%", top: "10rem" }} aria-hidden="true" />
+            <div className="blob blob-red" style={{ width: "22rem", height: "22rem", right: "5%", top: "6rem" }} aria-hidden="true" />
             <div className="s-skills">
               <div className="s-card s-card-list glass s-col-7">
                 <ol className="s-numbered">
@@ -172,8 +171,8 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
               ) : null}
               {s.institutions.length ? (
                 <div className="s-card s-card-dark on-dark s-col-12">
-                  <div className="blob" style={{ width: "26rem", height: "26rem", right: "-6rem", top: "-10rem", background: "rgb(111 133 102 / .45)" }} aria-hidden="true" />
-                  <div className="blob" style={{ width: "16rem", height: "16rem", left: "30%", bottom: "-10rem", background: "rgb(251 213 2 / .14)" }} aria-hidden="true" />
+                  <div className="blob" style={{ width: "26rem", height: "26rem", right: "-6rem", top: "-10rem", background: "rgb(122 140 162 / .4)" }} aria-hidden="true" />
+                  <div className="blob" style={{ width: "16rem", height: "16rem", left: "30%", bottom: "-10rem", background: "rgb(239 34 60 / .16)" }} aria-hidden="true" />
                   <span className="icon-tile s-tile-on-dark"><Building2 size={22} aria-hidden="true" /></span>
                   <h3 className="s-card-title">Worked with</h3>
                   <ul className="s-chips s-chips-lg" aria-label="Institutions worked with">
@@ -210,7 +209,7 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
 
         {/* Only approved testimonials reach this page. With none yet, the section is just the invitation. */}
         <section id="testimonials" className="s-section" aria-labelledby="testimonials-title">
-          <div className="blob blob-moss" style={{ width: "34rem", height: "28rem", right: "-8rem", top: "4rem" }} aria-hidden="true" />
+          <div className="blob blob-slate" style={{ width: "34rem", height: "28rem", right: "-8rem", top: "4rem" }} aria-hidden="true" />
           <div className="s-wrap">
             <header className="s-section-head">
               <p className="eyebrow">Testimonials{testimonials.length ? ` · ${String(testimonials.length).padStart(2, "0")}` : ""}</p>
@@ -241,8 +240,8 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
         </section>
 
         <section id="contact" className="s-section" aria-labelledby="contact-title">
-          <div className="blob blob-sage" style={{ width: "38rem", height: "30rem", left: "-10rem", top: "8rem" }} aria-hidden="true" />
-          <div className="blob blob-gold" style={{ width: "20rem", height: "20rem", right: "8%", top: "2rem" }} aria-hidden="true" />
+          <div className="blob blob-field" style={{ width: "38rem", height: "30rem", left: "-10rem", top: "8rem" }} aria-hidden="true" />
+          <div className="blob blob-red" style={{ width: "20rem", height: "20rem", right: "8%", top: "2rem" }} aria-hidden="true" />
           <div className="s-wrap s-contact">
             <div className="s-contact-main">
               <header className="s-section-head">
@@ -274,8 +273,8 @@ export function StudioPage({ portfolio }: { portfolio: Portfolio }) {
       </main>
 
       <footer className="s-footer on-dark">
-        <div className="blob" style={{ width: "34rem", height: "34rem", left: "-8rem", top: "-12rem", background: "rgb(111 133 102 / .4)" }} aria-hidden="true" />
-        <div className="blob" style={{ width: "24rem", height: "24rem", right: "-4rem", top: "4rem", background: "rgb(251 213 2 / .1)" }} aria-hidden="true" />
+        <div className="blob" style={{ width: "34rem", height: "34rem", left: "-8rem", top: "-12rem", background: "rgb(122 140 162 / .35)" }} aria-hidden="true" />
+        <div className="blob" style={{ width: "24rem", height: "24rem", right: "-4rem", top: "4rem", background: "rgb(239 34 60 / .12)" }} aria-hidden="true" />
         <div className="s-footer-cols">
           <div className="s-footer-about">
             <span className="s-monogram s-monogram-light" aria-hidden="true">IS</span>
