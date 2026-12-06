@@ -75,7 +75,7 @@ export const fallbackContent: Portfolio = {
       featured: true,
       role: "Designed the dimensional model, ETL pipeline, data-quality tests, and dashboards.",
       problem: "Philippine disaster data sits with many agencies, in formats that do not line up.",
-      outcome: "4 star schemas and 9 conformed dimensions; 36 data-quality rules caught all 19 planted defect types; materialized views made dashboard queries 78x faster; 99+ dbt tests.",
+      outcome: "Brings multi-agency disaster data into one model: 4 star schemas that share 9 common dimensions. Bad data is stopped before it reaches a report: 36 data-quality rules caught all 19 types of planted defects, backed by 99+ automated dbt tests. Precomputed views made dashboard queries 78x faster.",
     },
     {
       id: 8,
@@ -88,7 +88,7 @@ export const fallbackContent: Portfolio = {
       featured: true,
       role: "Lead developer for the sensor control systems and the real-time monitoring web app.",
       problem: "Indoor farming needed cooling, watering, and climate controlled automatically and watched in real time.",
-      outcome: "Automated evaporative cooling, fertigation, light and climate monitoring, and retractable solar panels, with a real-time monitoring web app. Related team copyright and utility-model filings are pending.",
+      outcome: "Automated evaporative cooling, fertigation, light and climate monitoring, and retractable solar panels, with a real-time monitoring web app. Its control software is registered as 5 software copyrights with the National Library of the Philippines (2026), and the team has 8 more filings pending: 1 software copyright, 2 documentation copyrights, 4 utility models and 1 patent application.",
     },
     {
       id: 3,
