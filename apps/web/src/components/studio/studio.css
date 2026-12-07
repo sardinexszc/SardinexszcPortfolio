@@ -306,7 +306,7 @@
 .s-contact-docs { display: flex; gap: 1.25rem; }
 .s-contact-social { justify-content: space-between; }
 .s-contact-social > div { display: flex !important; gap: .5rem !important; }
-.s-contact-social .round-btn { text-decoration: none !important; }
+.s-contact-social .round-btn { display: grid; place-items: center; text-decoration: none !important; }
 .studio .s-contact-card { gap: 1rem; padding: clamp(1.75rem, 3vw, 2.25rem); border-radius: 2rem; }
 .s-contact-card-title { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
 .s-contact-email { color: var(--body); font-size: .75rem; margin-bottom: .5rem; overflow-wrap: anywhere; }
@@ -417,8 +417,22 @@
 .s-case-dialog::backdrop { background: rgb(17 18 23 / .45); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); }
 html:has(.s-case-dialog[open]) { overflow: hidden; }
 .s-case { position: relative; }
-.s-case-cover { position: relative; aspect-ratio: 16 / 8; overflow: hidden; border-radius: 2rem 2rem 0 0; background: var(--ink); }
-.s-case-cover img { object-fit: cover; object-position: top; }
+.s-case-cover { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 2rem 2rem 0 0; background: var(--ink); }
+/* Shown whole (contain) over a blurred copy, like the cards: screenshots differ in shape, and none is cropped. */
+.s-case-cover img { object-fit: contain; object-position: center; }
+.s-case-cover img.s-project-ambient { object-fit: cover; filter: blur(28px) saturate(140%); transform: scale(1.25); opacity: .55; }
+.s-case-shot { animation: s-shot-in .45s cubic-bezier(.22, 1, .36, 1); }
+@keyframes s-shot-in { from { opacity: 0; scale: 1.03; } }
+.s-case-step { position: absolute; top: 50%; translate: 0 -50%; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .8); background: rgb(255 255 255 / .82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: var(--ink); cursor: pointer; transition: background .2s ease, scale .2s ease; }
+.s-case-step:hover { background: #fff; scale: 1.06; }
+.s-case-prev { left: 14px; } .s-case-next { right: 14px; }
+.s-case-count { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; z-index: 2; padding: .4rem .8rem; border-radius: 999px; background: rgb(17 18 23 / .72); color: #fff; font-size: .75rem; white-space: nowrap; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.studio .s-case-thumbs { display: flex; gap: .6rem; margin: .25rem 0 0; padding: 0 0 .35rem; list-style: none; overflow-x: auto; scrollbar-width: thin; }
+.s-case-thumbs button { position: relative; display: block; width: 7.5rem; aspect-ratio: 16 / 10; overflow: hidden; border-radius: .8rem; border: 2px solid transparent; background: var(--field-2); cursor: pointer; opacity: .7; transition: opacity .2s ease, border-color .2s ease; }
+.s-case-thumbs button:hover { opacity: 1; }
+.s-case-thumbs button[aria-current="true"] { opacity: 1; border-color: var(--accent); }
+.s-case-thumbs img { object-fit: cover; object-position: top; }
+@media (prefers-reduced-motion: reduce) { .s-case-shot { animation: none; } }
 .s-case-cover .s-project-blank { padding-bottom: 0; }
 .s-case-close { position: absolute; top: 14px; right: 14px; z-index: 2; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .8); background: rgb(255 255 255 / .82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: var(--ink); cursor: pointer; }
 .s-case-close:hover { background: #fff; }
@@ -426,7 +440,7 @@ html:has(.s-case-dialog[open]) { overflow: hidden; }
 .s-case-tag { justify-self: start; font-size: .75rem; }
 .s-case-title { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.05; text-wrap: balance; }
 .s-case-grid { display: grid; gap: .75rem; }
-.s-case-cell, .s-case-system, .s-case-stack { display: grid; gap: .6rem; padding: 1.25rem 1.35rem; border-radius: 1.4rem; background: #fff; border: 1px solid rgb(17 18 23 / .08); }
+.s-case-cell, .s-case-system, .s-case-stack { display: grid; align-content: start; gap: .6rem; padding: 1.25rem 1.35rem; border-radius: 1.4rem; background: #fff; border: 1px solid rgb(17 18 23 / .08); }
 .s-case-body h3 { display: flex; align-items: center; gap: .5rem; font-size: .95rem; font-weight: 700; }
 .s-case-body h3 svg { color: var(--accent); }
 .s-case-cell p, .s-case-system > p { color: var(--body); line-height: 1.6; }

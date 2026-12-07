@@ -3,10 +3,11 @@
 import { useRef, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import Image from "next/image";
-import { ArrowUpRight, BookOpen, Bot, Code2, Cpu, Database, Github, Layers, LineChart, Microscope, Target, Trophy, UserRound, X, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, BookOpen, Bot, ChevronLeft, ChevronRight, Code2, Cpu, Database, Github, Layers, LineChart, Microscope, Target, Trophy, UserRound, X, type LucideIcon } from "lucide-react";
 import type { Project } from "@/lib/types";
 import { inferCategory, isAllowedImage, projectDisplayTitle, projectSlug, type ProjectCategory } from "@/lib/work-projects";
 import { trackEngagement } from "@/lib/track-engagement";
+import { projectGalleries, type Shot } from "@/lib/project-gallery";
 import { TrackedLink } from "../tracked-elements";
 import { TechChip } from "../tech-icon";
 
@@ -63,6 +64,8 @@ function Media({ project, title, sizes, Icon, style }: { project: Project; title
     : <div className="s-project-blank" aria-hidden="true" style={style}><span className="icon-tile"><Icon size={22} /></span></div>;
 }
 
+const coverSizes = "(max-width: 899px) 100vw, 960px";
+
 function CaseStudy({ project, onClose }: { project: Project; onClose: () => void }) {
   const title = projectDisplayTitle(project);
   const category = inferCategory(project);
@@ -72,16 +75,47 @@ function CaseStudy({ project, onClose }: { project: Project; onClose: () => void
     { label: "My role", text: project.role, icon: UserRound },
     { label: "Result", text: project.outcome, icon: Trophy },
   ].filter((section): section is { label: string; text: string; icon: LucideIcon } => Boolean(section.text));
+  const gallery: Shot[] | null = projectGalleries[projectSlug(project)] ?? null;
+  const [shot, setShot] = useState(0);
+  const go = (step: number) => gallery && setShot((current) => (current + step + gallery.length) % gallery.length);
   return (
-    <div className="s-case">
+    <div className="s-case" onKeyDown={(event) => {
+      // Arrow keys page through the screenshots, unless focus is in something that uses them itself.
+      if (!gallery || (event.target as HTMLElement).closest("input, textarea, select")) return;
+      if (event.key === "ArrowRight") { event.preventDefault(); go(1); }
+      if (event.key === "ArrowLeft") { event.preventDefault(); go(-1); }
+    }}>
       <div className="s-case-cover" style={{ viewTransitionName: "case-media" }}>
-        <Media project={project} title={title} sizes="(max-width: 899px) 100vw, 960px" Icon={Icon} />
+        {gallery ? (
+          <>
+            <Image className="s-project-ambient" src={gallery[shot].src} alt="" aria-hidden="true" fill quality={90} sizes={coverSizes} />
+            <Image key={gallery[shot].src} className="s-case-shot" src={gallery[shot].src} alt={gallery[shot].alt} fill quality={90} sizes={coverSizes} />
+          </>
+        ) : <Media project={project} title={title} sizes={coverSizes} Icon={Icon} />}
+        {gallery && gallery.length > 1 ? (
+          <>
+            <button type="button" className="s-case-step s-case-prev" onClick={() => go(-1)} aria-label="Previous screenshot"><ChevronLeft size={20} aria-hidden="true" /></button>
+            <button type="button" className="s-case-step s-case-next" onClick={() => go(1)} aria-label="Next screenshot"><ChevronRight size={20} aria-hidden="true" /></button>
+            <span className="s-case-count mono" aria-live="polite">{gallery[shot].label} · {shot + 1}/{gallery.length}</span>
+          </>
+        ) : null}
       </div>
       <button type="button" className="s-case-close" onClick={onClose} aria-label="Close case study"><X size={20} aria-hidden="true" /></button>
       <div className="s-case-body">
         <span className="chip mono s-case-tag"><Icon size={14} aria-hidden="true" />{category}</span>
         <h2 id="case-title" className="s-case-title" style={{ viewTransitionName: "case-title" }}>{title}</h2>
         <p className="s-lead">{project.description}</p>
+        {gallery && gallery.length > 1 ? (
+          <ul className="s-case-thumbs" aria-label="Screenshots">
+            {gallery.map((item, index) => (
+              <li key={item.src}>
+                <button type="button" onClick={() => setShot(index)} aria-current={index === shot ? "true" : undefined} aria-label={`Show screenshot ${index + 1} of ${gallery.length}: ${item.label}`}>
+                  <Image src={item.src} alt="" fill quality={75} sizes="160px" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
         {sections.length ? (
           <div className="s-case-grid">
             {sections.map(({ label, text, icon: SectionIcon }) => (
@@ -209,7 +243,7 @@ export function StudioProjects({ projects }: { projects: Project[] }) {
         onCancel={(event) => { event.preventDefault(); hide(); }}
         onClick={(event) => { if (event.target === event.currentTarget) hide(); }}
       >
-        {open ? <CaseStudy project={open} onClose={hide} /> : null}
+        {open ? <CaseStudy key={open.id} project={open} onClose={hide} /> : null}
       </dialog>
     </>
   );
