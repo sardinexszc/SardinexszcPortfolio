@@ -10,5 +10,6 @@ export const projectGalleries: Record<string, Shot[]> = {
     { src: "/images/projects/crrdc/impact.webp", label: "Impact", alt: "CRRDC Impact section on a dark panel: research, innovation and extension figures and a progress summary" },
     { src: "/images/projects/crrdc/activities.webp", label: "Core activities", alt: "CRRDC Core Activities: photo cards for reforestation, environmental education and sustainable farming" },
     { src: "/images/projects/crrdc/contact.webp", label: "Contact", alt: "CRRDC Contact section: headquarters, phone and email details, a map, and a message form" },
+    { src: "/images/projects/crrdc/portal-signin.webp", label: "Staff portal sign-in", alt: "CRRDC staff portal sign-in: a dark welcome panel beside a form that emails a passwordless sign-in link to approved CLSU accounts" },
   ],
 };
