@@ -400,6 +400,9 @@
 @media (prefers-reduced-motion: no-preference) {
   .studio:not(.pf-intro-done) .s-header:not(:focus-within) { scale: .6; opacity: 0; pointer-events: none; transition: background .3s ease, box-shadow .3s ease, scale .35s ease-in, opacity .25s ease-in; }
 }
+/* At the footer the header zooms away the same way, so it never covers the footer's links. */
+.s-header.is-tucked:not(:focus-within) { scale: .6; opacity: 0; pointer-events: none; transition: background .3s ease, box-shadow .3s ease, scale .35s ease-in, opacity .25s ease-in; }
+@media (prefers-reduced-motion: reduce) { .s-header.is-tucked:not(:focus-within) { scale: 1; } }
 .pf-intro-dark .s-header, .pf-intro-dark .s-header.is-scrolled { background: rgb(17 18 23 / .78); border-color: rgb(255 255 255 / .12); box-shadow: none; }
 .pf-intro-dark .s-nav a { color: rgb(255 255 255 / .75); }
 .pf-intro-dark .s-monogram { background: #fff; color: var(--ink); }

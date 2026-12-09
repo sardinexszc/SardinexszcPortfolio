@@ -17,11 +17,24 @@ export function StudioHeader({ items }: { items: NavItem[] }) {
   const menuButton = useRef<HTMLButtonElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
 
+  // The header steps aside once the footer reaches it: the footer is taller than many screens, so at the
+  // end of the page its top row (role and links) would otherwise sit underneath the header.
+  const [tucked, setTucked] = useState(false);
+  const header = useRef<HTMLElement>(null);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    // Where the page lifts off the footer: main's bottom edge. (With the curtain footer, the footer itself sits
+    // pinned under the page all along, so its own position says nothing about whether it shows.)
+    const page = document.querySelector(".studio > main");
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+      // Layout box, not the visual one: the zoom-out transform must not move the threshold (it would flicker).
+      const bottom = header.current ? header.current.offsetTop + header.current.offsetHeight : 0;
+      setTucked(Boolean(page && page.getBoundingClientRect().bottom < bottom + 12));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
   }, []);
 
   // The active pill follows whichever section crosses the upper third of the screen.
@@ -64,7 +77,7 @@ export function StudioHeader({ items }: { items: NavItem[] }) {
 
   return (
     <>
-      <header className={`s-header glass${scrolled ? " is-scrolled" : ""}`}>
+      <header ref={header} className={`s-header glass${scrolled ? " is-scrolled" : ""}${tucked && !open ? " is-tucked" : ""}`}>
         <a className="s-brand" href="#top">
           <span className="s-monogram" aria-hidden="true">IS</span>
           <span className="visually-hidden">Ivan Salinas, back to top</span>
