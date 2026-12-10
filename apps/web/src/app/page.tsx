@@ -1,5 +1,5 @@
 import { getPortfolio } from "@/lib/api";
-import { PortfolioPage } from "@/components/portfolio-page";
+import { StudioPage } from "@/components/studio/studio-page";
 import { VisitTracker } from "@/components/visit-tracker";
 import { getSiteOrigin } from "@/lib/site-url";
 import { profile } from "@/lib/profile";
@@ -37,7 +37,7 @@ export default async function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }} />
       <VisitTracker />
-      <PortfolioPage portfolio={portfolio} />
+      <StudioPage portfolio={portfolio} />
     </>
   );
 }
