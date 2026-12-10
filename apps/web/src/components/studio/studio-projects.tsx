@@ -58,9 +58,17 @@ function transition(update: () => void) {
   return doc.startViewTransition(update);
 }
 
+// The card's picture: the CMS image, or else the first screenshot of the project's gallery, so a project
+// with screenshots but no CMS image (the warehouse) still gets a picture instead of a bare icon.
+function coverSrc(project: Project): string | null {
+  if (isAllowedImage(project.image_url)) return project.image_url;
+  return projectGalleries[projectSlug(project)]?.[0]?.src ?? null;
+}
+
 function Media({ project, title, sizes, Icon, style }: { project: Project; title: string; sizes: string; Icon: LucideIcon; style?: CSSProperties }) {
-  return isAllowedImage(project.image_url)
-    ? <Image src={project.image_url} alt={`${title} screenshot`} fill quality={90} sizes={sizes} style={style} />
+  const src = coverSrc(project);
+  return src
+    ? <Image src={src} alt={`${title} screenshot`} fill quality={90} sizes={sizes} style={style} />
     : <div className="s-project-blank" aria-hidden="true" style={style}><span className="icon-tile"><Icon size={22} /></span></div>;
 }
 
@@ -212,7 +220,7 @@ export function StudioProjects({ projects }: { projects: Project[] }) {
                 {/* The screenshot is shown whole, at its own shape, so it is drawn at (or below) its real resolution.
                     Cropping it to fill the card magnified it up to 2x and blurred it. A blurred copy fills the rest of
                     the card; it uses the same file, so the browser downloads it once. */}
-                {isAllowedImage(project.image_url) ? <Image className="s-project-ambient" src={project.image_url} alt="" aria-hidden="true" fill quality={90} sizes={sizes(index, count)} /> : null}
+                {coverSrc(project) ? <Image className="s-project-ambient" src={coverSrc(project)!} alt="" aria-hidden="true" fill quality={90} sizes={sizes(index, count)} /> : null}
                 <Media project={project} title={title} Icon={Icon} sizes={sizes(index, count)} />
               </div>
               {/* Pointer shortcut: a click anywhere on the card opens the case study. Keyboard and screen-reader
