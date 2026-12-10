@@ -3,6 +3,26 @@
 export type Shot = { src: string; alt: string; label: string };
 
 export const projectGalleries: Record<string, Shot[]> = {
+  "disaster-response-intelligence-warehouse": [
+    { src: "/images/projects/warehouse/executive.webp", label: "Executive overview", alt: "DRIW executive dashboard: total damage, deaths, people affected and relief figures for 2020–2025, damage cost by year and the costliest events (figures are synthetic, for demonstration)" },
+    { src: "/images/projects/warehouse/operations.webp", label: "Operations", alt: "DRIW operations dashboard for one event: evacuation-center load, centers over capacity and median time to dispatch (synthetic figures)" },
+    { src: "/images/projects/warehouse/logistics.webp", label: "Logistics", alt: "DRIW logistics dashboard: relief value by organization and resource type, least-served provinces and coverage by province (synthetic figures)" },
+    { src: "/images/projects/warehouse/data-exchange.webp", label: "Data exchange check", alt: "DRIW data exchange: an uploaded agency report checked row by row, with rows accepted, corrected, flagged or rejected and the reason for each" },
+    { src: "/images/projects/warehouse/about.webp", label: "About the warehouse", alt: "DRIW about page: the four layers from landing zone to data marts, the fact tables and their grain, and the simulated source systems" },
+    { src: "/images/projects/warehouse/etl.webp", label: "ETL workflow", alt: "DRIW ETL workflow diagram: five source systems extracted, transformed with dbt, loaded into the star schema, aggregated into marts and delivered, with a quarantine for rejected rows" },
+    { src: "/images/projects/warehouse/conceptual.webp", label: "Conceptual model", alt: "DRIW conceptual model: four business processes as fact tables sharing conformed dimensions such as hazard event, PSGC location and date" },
+    { src: "/images/projects/warehouse/er-damage.webp", label: "Star schema (ER)", alt: "DRIW ER diagram of the damage-assessment star schema: the fact table linked to date, location, event, damage category and source-system dimensions" },
+  ],
+  tcehub: [
+    { src: "/images/projects/tcehub/home.webp", label: "Home", alt: "TCEHub home page: “The Camry Owners’ Hub” over a night photo of a Camry, with the next meet and counts of shops, meets and journals" },
+    { src: "/images/projects/tcehub/generations.webp", label: "Generation picker", alt: "TCEHub generation picker: tabs from XV10 to XV80 with the selected generation’s years, engines and matching shops and guides" },
+    { src: "/images/projects/tcehub/shops.webp", label: "Shop directory", alt: "TCEHub shop directory: search, generation and region filters, service chips and shop cards" },
+    { src: "/images/projects/tcehub/shops-mobile.webp", label: "Shop directory on a phone", alt: "TCEHub shop directory on a phone: the same search and filters stacked for a small screen" },
+    { src: "/images/projects/tcehub/xv40.webp", label: "Generation page", alt: "TCEHub XV40 generation page: an overview, what owners should know, key specifications and a link to shops for the XV40" },
+    { src: "/images/projects/tcehub/journal.webp", label: "Build journal", alt: "TCEHub build journal: the story “Rebuilding a 2004 XV30 as a daily driver” with its author, date and first section" },
+    { src: "/images/projects/tcehub/events.webp", label: "Events", alt: "TCEHub events calendar: upcoming meets, cruises and shows with dates, times and locations" },
+    { src: "/images/projects/tcehub/gallery.webp", label: "Photo album", alt: "TCEHub photo album “Morning light, good company”: a grid of Camry photos from a community meet" },
+  ],
   "portfolio-and-analytics-platform": [
     { src: "/images/projects/portfolio/intro.webp", label: "Intro", alt: "Portfolio intro: the name “Ivan Salinas” fills the first screen before the scroll animation dives into the last letter" },
     { src: "/images/projects/portfolio/hero.webp", label: "Hero", alt: "Portfolio hero: the headline “I build systems people rely on, and keep them running” beside a glass photo card and live project counts" },
