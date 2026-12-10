@@ -3,6 +3,16 @@
 export type Shot = { src: string; alt: string; label: string };
 
 export const projectGalleries: Record<string, Shot[]> = {
+  "portfolio-and-analytics-platform": [
+    { src: "/images/projects/portfolio/intro.webp", label: "Intro", alt: "Portfolio intro: the name “Ivan Salinas” fills the first screen before the scroll animation dives into the last letter" },
+    { src: "/images/projects/portfolio/hero.webp", label: "Hero", alt: "Portfolio hero: the headline “I build systems people rely on, and keep them running” beside a glass photo card and live project counts" },
+    { src: "/images/projects/portfolio/work.webp", label: "Selected work", alt: "Portfolio Selected work: a bento grid of project cards with category tags and frosted captions" },
+    { src: "/images/projects/portfolio/case-study.webp", label: "Case study", alt: "Portfolio case study dialog: a screenshot gallery with previous and next buttons above the project’s title and summary" },
+    { src: "/images/projects/portfolio/contact.webp", label: "Contact", alt: "Portfolio Contact section: email, location and document links beside a “Let’s talk” card" },
+    { src: "/images/projects/portfolio/dashboard.webp", label: "Analytics dashboard", alt: "Portfolio admin dashboard with real figures: new visitors, résumé downloads, download rate and engaged visits, a 30-day trend chart and the projects recruiters click" },
+    { src: "/images/projects/portfolio/audience.webp", label: "Audience and devices", alt: "Portfolio admin audience view: links followed, visitor countries and devices, browsers, and time spent exploring (city names blurred)" },
+    { src: "/images/projects/portfolio/content.webp", label: "Content editor (CMS)", alt: "Portfolio admin content editor: tabs for site copy, projects, experience, publications and more, with the hero fields and photo upload" },
+  ],
   "crops-and-resources-rd-center": [
     { src: "/images/projects/crrdc/hero.webp", label: "Landing page", alt: "CRRDC landing page: the headline “Building a Sustainable Future Together” beside a frosted card with the center’s seal and key figures" },
     { src: "/images/projects/crrdc/about.webp", label: "About", alt: "CRRDC About section: the center’s history since 1976 and a row of figures for years, staff and projects" },
