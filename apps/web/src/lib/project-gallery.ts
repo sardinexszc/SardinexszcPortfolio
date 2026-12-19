@@ -3,6 +3,18 @@
 export type Shot = { src: string; alt: string; label: string };
 
 export const projectGalleries: Record<string, Shot[]> = {
+  // Captured in guest mode while the greenhouse's database was offline, so live readings show 0 and "Disconnected".
+  "smart-indoor-farming-iot-system": [
+    { src: "/images/projects/iot/dashboard.webp", label: "Dashboard", alt: "CLSU Smart Farm dashboard in guest mode: cards for temperature, humidity, light, soil nutrients, conductivity and moisture (captured while the sensors were offline)" },
+    { src: "/images/projects/iot/controls.webp", label: "Controls and history", alt: "CLSU Smart Farm dashboard: automated controls for the auxiliary fan, fertigation pump and solar tracking, the multi-sensor history chart and local weather" },
+    { src: "/images/projects/iot/temp-humidity.webp", label: "Temperature and humidity", alt: "CLSU Smart Farm microclimate telemetry page: ambient temperature and relative humidity with their target ranges (sensors offline at capture)" },
+    { src: "/images/projects/iot/light.webp", label: "Light intensity", alt: "CLSU Smart Farm light intensity page: current illumination in lux and a sunlight saturation index with photoperiod status (sensors offline at capture)" },
+    { src: "/images/projects/iot/soil-npk.webp", label: "Soil nutrients and pH", alt: "CLSU Smart Farm soil page: nitrogen, phosphorus and potassium, a soil pH scale, conductivity, moisture, a nutrient balance chart and agronomic recommendations" },
+    { src: "/images/projects/iot/about.webp", label: "About the farm", alt: "About CLSU Smart Farm: precision agriculture for sustainable food security, with IoT telemetry, closed hydroponics and CLSU innovation" },
+    { src: "/images/projects/iot/help.webp", label: "Help and docs", alt: "CLSU Smart Farm help center: frequently asked questions on ESP32 telemetry, automated controls, guest permissions, sensor calibration and data export" },
+    { src: "/images/projects/iot/mobile.webp", label: "Dashboard on a phone", alt: "CLSU Smart Farm dashboard on a phone: the guest-mode notice and sensor cards stacked for a small screen" },
+    { src: "/images/projects/iot/sign-in.webp", label: "Sign-in", alt: "CLSU Smart Farm sign-in: username or email and password, Google sign-in, and a guest preview option" },
+  ],
   "disaster-response-intelligence-warehouse": [
     { src: "/images/projects/warehouse/executive.webp", label: "Executive overview", alt: "DRIW executive dashboard: total damage, deaths, people affected and relief figures for 2020–2025, damage cost by year and the costliest events (figures are synthetic, for demonstration)" },
     { src: "/images/projects/warehouse/operations.webp", label: "Operations", alt: "DRIW operations dashboard for one event: evacuation-center load, centers over capacity and median time to dispatch (synthetic figures)" },
