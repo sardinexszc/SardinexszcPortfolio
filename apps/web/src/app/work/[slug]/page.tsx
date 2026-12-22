@@ -6,7 +6,7 @@ import { EditorialFrame, ProjectLinks } from "@/components/editorial/frame";
 import { work } from "@/components/editorial/work";
 import { VisitTracker } from "@/components/visit-tracker";
 
-export const viewport: Viewport = { themeColor: "#f4f6f8" };
+export const viewport: Viewport = { themeColor: "#f3f7f4" };
 
 export const generateStaticParams = () => work.map(({ slug }) => ({ slug }));
 

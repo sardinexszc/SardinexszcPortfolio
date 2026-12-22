@@ -6,7 +6,7 @@ import { getSiteOrigin } from "@/lib/site-url";
 import { profile } from "@/lib/profile";
 
 // This page is light only, so the browser bar stays light in dark mode too.
-export const viewport: Viewport = { themeColor: "#f4f6f8" };
+export const viewport: Viewport = { themeColor: "#f3f7f4" };
 
 export default async function Home() {
   const portfolio = await getPortfolio();

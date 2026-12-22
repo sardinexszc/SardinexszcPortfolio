@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { EditorialFrame } from "@/components/editorial/frame";
 import { TestimonialForm } from "@/components/testimonial-form";
 
-export const viewport: Viewport = { themeColor: "#f4f6f8" };
+export const viewport: Viewport = { themeColor: "#f3f7f4" };
 // Reached only by a link sent to someone: not linked from the site, not in the sitemap, not indexed.
 export const metadata: Metadata = {
   title: "Leave a testimonial — Ivan Christian Salinas",
