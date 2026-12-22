@@ -15,7 +15,7 @@ const themeScript = `try{var t=localStorage.getItem("theme-preference");if(t!=="
 const title = "Ivan Christian Salinas — Full-Stack Developer";
 // Kept under 160 characters so search results show it whole.
 const description =
-  "Full-stack developer in the Philippines building production web apps with Laravel, Next.js and PostgreSQL. Data engineering, IoT. Open to remote IT roles.";
+  "Full-stack developer in the Philippines building production web apps with Laravel, Next.js and PostgreSQL. Open to remote full-stack roles, full-time or contract.";
 // Preview deployments share the content but must not compete with the real site in search.
 const indexable = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production";
 

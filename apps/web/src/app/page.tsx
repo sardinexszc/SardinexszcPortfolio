@@ -1,8 +1,12 @@
+import type { Viewport } from "next";
 import { getPortfolio } from "@/lib/api";
-import { StudioPage } from "@/components/studio/studio-page";
+import { EditorialPage } from "@/components/editorial/editorial-page";
 import { VisitTracker } from "@/components/visit-tracker";
 import { getSiteOrigin } from "@/lib/site-url";
 import { profile } from "@/lib/profile";
+
+// This page is light only, so the browser bar stays light in dark mode too.
+export const viewport: Viewport = { themeColor: "#f4f6f8" };
 
 export default async function Home() {
   const portfolio = await getPortfolio();
@@ -37,7 +41,7 @@ export default async function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }} />
       <VisitTracker />
-      <StudioPage portfolio={portfolio} />
+      <EditorialPage portfolio={portfolio} />
     </>
   );
 }

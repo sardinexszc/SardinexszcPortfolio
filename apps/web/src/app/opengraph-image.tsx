@@ -14,7 +14,7 @@ export function renderShareImage() {
             <div style={{ alignItems: "center", background: "#111217", borderRadius: 12, color: "#fff", display: "flex", fontSize: 30, fontWeight: 700, height: 56, justifyContent: "center", width: 56 }}>I<span style={{ color: "#ef223c" }}>S</span></div>
             <span>Ivan Christian L. Salinas</span>
           </div>
-          <span style={{ color: "#707070" }}>Open to remote roles</span>
+          <span style={{ color: "#707070" }}>Open to remote full-stack roles</span>
         </div>
         <div style={{ display: "flex", fontSize: 340, fontWeight: 700, letterSpacing: -22, lineHeight: 0.85 }}>Salinas</div>
         <div style={{ display: "flex", justifyContent: "space-between", gap: 32, fontSize: 26 }}>
