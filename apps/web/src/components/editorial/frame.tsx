@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Archivo } from "next/font/google";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/types";
@@ -6,7 +6,10 @@ import { profile } from "@/lib/profile";
 import { TrackedLink } from "../tracked-elements";
 import "./editorial.css";
 
-const display = Archivo({ subsets: ["latin"], weight: ["800", "900"], variable: "--font-display" });
+// Set by font name, not the `variable` class: that class is hashed separately for the page and the stylesheet,
+// and the two came out different on Vercel, which left every heading without its font.
+const display = Archivo({ subsets: ["latin"], weight: ["800", "900"] });
+const displayVar = { "--font-display": display.style.fontFamily } as CSSProperties;
 
 export const newTab = { target: "_blank", rel: "noopener noreferrer" } as const;
 export const NewTabNote = () => <span className="visually-hidden"> (opens in a new tab)</span>;
@@ -23,7 +26,7 @@ export function ProjectLinks({ project }: { project: Project }) {
 // Header and footer around every editorial page. `home` is "/" on the inner pages, so the section links lead back.
 export function EditorialFrame({ home = "", children }: { home?: "" | "/"; children: ReactNode }) {
   return (
-    <div className={`ed ${display.variable}`}>
+    <div className="ed" style={displayVar}>
       <header className="ed-nav">
         <nav aria-label="Main">
           <a href={`${home}#work`}>Work</a>

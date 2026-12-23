@@ -1,12 +1,15 @@
 ﻿import type { Metadata, Viewport } from "next";
+import type { CSSProperties } from "react";
 import { DM_Mono, Instrument_Sans, Instrument_Serif } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-sans" });
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif" });
-const mono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
+const sans = Instrument_Sans({ subsets: ["latin"] });
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
+const mono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"] });
+// Font names, not the hashed `variable` classes: see components/editorial/frame.tsx.
+const fontVars = { "--font-sans": sans.style.fontFamily, "--font-serif": serif.style.fontFamily, "--font-mono": mono.style.fontFamily } as CSSProperties;
 
 // Applies the saved or system theme before first paint so dark-mode visitors do not see a light flash.
 const themeScript = `try{var t=localStorage.getItem("theme-preference");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(t==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
@@ -74,7 +77,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
+      <body style={fontVars}>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <a href="#main-content" className="skip-link">Skip to main content</a>
         <ThemeProvider>{children}</ThemeProvider>
