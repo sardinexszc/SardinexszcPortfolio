@@ -8,7 +8,7 @@ export const fallbackContent: Portfolio = {
   settings: {
     heroIntro: "Full-stack developer shipping web apps end to end: data models, APIs, interfaces and deployment. Laravel, Next.js, TypeScript and PostgreSQL, plus data engineering and IoT. Remote-ready, with strong written English.",
     heroStack: ["Laravel", "PHP", "Next.js", "React", "TypeScript", "PostgreSQL", "Supabase", "Tailwind CSS"],
-    statusLine: "Open to remote IT roles, full-time or contract",
+    statusLine: "Open to remote full-stack roles, full-time or contract",
     statusSub: "7 years building systems at Central Luzon State University",
     heroImage: "/images/hero/ivan-hero-sea.webp",
     portraitImage: "/images/hero/ivan-portrait-pro.webp",
