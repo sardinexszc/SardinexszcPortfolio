@@ -6,6 +6,7 @@ import { TrackedLink } from "../tracked-elements";
 import { EditorialFrame, NewTabNote, ProjectLinks, newTab } from "./frame";
 import { HeroStage } from "./hero-stage";
 import { ProjectBook } from "./project-book";
+import { ShotStrip } from "./shot-strip";
 import { work } from "./work";
 
 // Split into letters so they can arrive one by one.
@@ -63,7 +64,7 @@ export function EditorialPage({ portfolio }: { portfolio: Portfolio }) {
                     {Array.from({ length: 29 }, (_, i) => <i key={i} style={{ "--x": ((i * i * 31 + i * 7) % 23) - 11, "--y": ((i * i * 17 + i * 5) % 19) - 9 } as CSSProperties} />)}
                   </div>
                 </div>
-              ) : picture}
+              ) : item.shots.length > 1 ? <ShotStrip name={item.cover} shots={item.shots} /> : picture}
               <div className="ed-project-text">
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
