@@ -98,14 +98,21 @@ body:has(.ed) { background: #f3f7f4; }
 .ed-book-cover img { width: 100%; height: 52%; object-fit: cover; object-position: 0 0; border-radius: 4px 0 0 0; }
 .ed-book[data-cover="0"] img { object-position: 50% 0; }
 .ed-shelf-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 1.4rem; font-size: .9rem; }
-.ed-shelf-nav button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
-.ed-shelf-nav button:hover { background: var(--ed-line); }
+.ed-shelf-nav button, .ed-strip-nav button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.ed-shelf-nav button:hover, .ed-strip-nav button:hover { background: var(--ed-line); }
 
 .ed-section { padding: clamp(4.5rem, 9vw, 8rem) var(--ed-gutter) 0; }
 .ed-project { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; margin-top: clamp(3rem, 6vw, 5.5rem); }
 .ed-project:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); }
 .ed-project:nth-of-type(even) .ed-project-text { order: -1; }
 .ed-shot { width: 100%; height: auto; border: 1px solid var(--ed-line); border-radius: 6px; }
+/* Screenshots side by side, one in view at a time. */
+.ed-strip-shots { display: flex; align-items: center; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: 6px; }
+.ed-strip-shots::-webkit-scrollbar { display: none; }
+.ed-strip-shots .ed-shot { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.ed-strip-nav { display: flex; align-items: center; margin-top: .5rem; }
+.ed-strip-nav p { flex: 1; color: var(--ed-muted); font-size: .95rem; }
+@media (prefers-reduced-motion: no-preference) { .ed-strip-shots { scroll-behavior: smooth; } }
 .ed-members { padding: 7% 7% 0; border-radius: 6px; background: var(--ed-accent); }
 .ed-members .ed-shot { display: block; border: 0; }
 .ed-members div { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(29, 1fr); gap: 1.1%; padding: 4.5% 0; }
@@ -175,7 +182,9 @@ body:has(.ed) { background: #f3f7f4; }
   .ed-members i:last-child { animation-name: ed-gather-last; }
   @keyframes ed-gather-last { from { scale: 4; } }
   /* Screenshots tip up from lying flat, like the book. */
-  .ed-shot { transform-origin: 50% 100%; animation: ed-stand linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  .ed-shot, .ed-strip { transform-origin: 50% 100%; animation: ed-stand linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  /* Inside a strip, view() would follow the sideways scroll, so the strip tips up as one. */
+  .ed-strip .ed-shot { animation: none; }
   @keyframes ed-stand { from { transform: perspective(1200px) rotateX(38deg) scale(.86); } to { transform: perspective(1200px) rotateX(0) scale(1); } }
   .ed-experience li { animation: ed-row linear both; animation-timeline: view(); animation-range: entry 0% entry 160%; }
   @keyframes ed-row { from { translate: 4rem 0; } }
